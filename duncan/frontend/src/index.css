@@ -1,0 +1,166 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1A1A1A;
+  --primary-light: #4A4A4A;
+  --accent: #C05C35;
+  --accent-hover: #A84D2B;
+  --background: #FFFFFF;
+  --surface: #F7F6F4;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-strong: rgba(247, 246, 244, 0.9);
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --muted: #8C8C8C;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* ── TYPOGRAPHY ── */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.1);
+  text-stroke: 1px rgba(0, 0, 0, 0.1);
+}
+
+/* ── REVEAL MASK — padding-bottom prevents descender (g/y/p/q) clipping ── */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.reveal-mask > * { will-change: transform; }
+
+/* ── BUTTON PILL ── */
+.btn-pill {
+  border-radius: 999px;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  letter-spacing: 0.01em;
+  font-size: 0.875rem;
+}
+.btn-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px -10px rgba(192, 92, 53, 0.3);
+}
+.btn-pill:active { transform: translateY(0); }
+
+/* ── NAV LINK ── */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover, .nav-link.active { color: var(--primary); }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+/* ── FORM FIELD ── */
+.field {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border-strong);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  padding: 0.75rem 0;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.field::placeholder { color: #aaa; }
+.field:focus { border-bottom-color: var(--accent); }
+textarea.field { min-height: 120px; }
+
+/* ── GLASSMORPHISM — light theme ── */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+    0 16px 48px -16px rgba(0, 0, 0, 0.08);
+}
+.glass-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 64px -16px rgba(0, 0, 0, 0.1);
+}
+.glass-hover {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.glass-hover:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+    0 20px 60px -16px rgba(0, 0, 0, 0.12);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #fafafa; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #ccc; }
+
+::selection { background: rgba(192, 92, 53, 0.2); color: #1A1A1A; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
